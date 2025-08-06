@@ -12,7 +12,11 @@
   "license": "ISC",
   "description": "",
   "devDependencies": {
+    "@types/p5": "^1.7.6",
     "typescript": "^5.9.2",
     "vite": "^7.0.6"
+  },
+  "dependencies": {
+    "p5": "^2.0.4"
   }
 }
