@@ -6,7 +6,10 @@ const WIDTH = 600;
 const HEIGHT = 800;
 
 let grid: number[][], nextGrid: number[][];
-let columns: number, rows: number;
+let columns: number,
+  rows: number,
+  hueValue = 0,
+  sumHue = 1;
 
 function drawSquare(column: number, row: number, p?: P5): void {
   if (!p) {
@@ -15,7 +18,8 @@ function drawSquare(column: number, row: number, p?: P5): void {
 
   if (grid[column][row]) {
     p.noStroke();
-    p.fill(grid[column][row] * 255);
+    p.colorMode("hsb", 360, 255, 255);
+    p.fill(grid[column][row], 200, 255);
     const x = column * GRAIN_SIZE;
     const y = row * GRAIN_SIZE;
     p.square(x, y, GRAIN_SIZE);
@@ -31,7 +35,11 @@ function addGrain(p: P5) {
     return;
   }
 
-  grid[column][row] = 1;
+  grid[column][row] = hueValue;
+  hueValue += sumHue / 2;
+  if (hueValue === 255 || hueValue === 0) {
+    sumHue *= -1;
+  }
 }
 
 function animateGrain(column: number, row: number, p?: P5): void {
@@ -39,7 +47,7 @@ function animateGrain(column: number, row: number, p?: P5): void {
     throw new Error("Missing P5!");
   }
 
-  if (grid[column][row] === 1) {
+  if (grid[column][row] > 0) {
     const bellow = grid[column][row + 1];
     const direction = p.random([-1, 1]);
     let bellowA: number | undefined, bellowB: number | undefined;
@@ -51,15 +59,15 @@ function animateGrain(column: number, row: number, p?: P5): void {
       bellowB = grid[column - direction][row + 1];
     }
 
-    console.log(bellow, row);
     if (bellow === 0) {
-      nextGrid[column][row + 1] = 1;
+      console.log(grid[column][row]);
+      nextGrid[column][row + 1] = grid[column][row];
     } else if (bellowA === 0 && column + direction < 0) {
-      nextGrid[column + direction][row + 1] = 1;
+      nextGrid[column + direction][row + 1] = grid[column][row];
     } else if (bellowB === 0) {
-      nextGrid[column - direction][row + 1] = 1;
+      nextGrid[column - direction][row + 1] = grid[column][row];
     } else {
-      nextGrid[column][row] = 1;
+      nextGrid[column][row] = grid[column][row];
     }
   }
 }
