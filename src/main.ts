@@ -30,7 +30,6 @@ function addGrain(p: P5) {
   let column = p.floor(p.mouseX / GRAIN_SIZE);
   let row = p.floor(p.mouseY / GRAIN_SIZE);
 
-  console.log(column, row);
   if (column > columns || column < -1 || row > rows || row < -1) {
     return;
   }
@@ -52,10 +51,10 @@ function animateGrain(column: number, row: number, p?: P5): void {
     const direction = p.random([-1, 1]);
     let bellowA: number | undefined, bellowB: number | undefined;
 
-    if (column + direction < columns && column + direction > 0) {
+    if (column + direction < columns && column + direction >= 0) {
       bellowA = grid[column + direction][row + 1];
     }
-    if (column - direction < columns && column - direction > 0) {
+    if (column - direction < columns && column - direction >= 0) {
       bellowB = grid[column - direction][row + 1];
     }
 
